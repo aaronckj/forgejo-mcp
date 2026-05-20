@@ -210,7 +210,7 @@ func (t *IssueTools) HandleList(ctx context.Context, _ *mcp.CallToolRequest, in 
 		Type:        gitea.IssueTypeIssue,
 	})
 	if err != nil {
-		return nil, nil, fmt.Errorf("list issues: %w", err)
+		return nil, nil, fmt.Errorf("list issues %s/%s: %w", in.Owner, in.Repo, err)
 	}
 	return jsonResult(issues)
 }
@@ -219,7 +219,7 @@ func (t *IssueTools) HandleList(ctx context.Context, _ *mcp.CallToolRequest, in 
 func (t *IssueTools) HandleGet(ctx context.Context, _ *mcp.CallToolRequest, in IssueGetInput) (*mcp.CallToolResult, any, error) {
 	issue, _, err := t.c.Gitea().GetIssue(in.Owner, in.Repo, in.Index)
 	if err != nil {
-		return nil, nil, fmt.Errorf("get issue: %w", err)
+		return nil, nil, fmt.Errorf("get issue %s/%s#%d: %w", in.Owner, in.Repo, in.Index, err)
 	}
 	return jsonResult(issue)
 }
@@ -235,7 +235,7 @@ func (t *IssueTools) HandleCreate(ctx context.Context, _ *mcp.CallToolRequest, i
 	}
 	issue, _, err := t.c.Gitea().CreateIssue(in.Owner, in.Repo, opt)
 	if err != nil {
-		return nil, nil, fmt.Errorf("create issue: %w", err)
+		return nil, nil, fmt.Errorf("create issue %s/%s: %w", in.Owner, in.Repo, err)
 	}
 	return jsonResult(issue)
 }
@@ -261,7 +261,7 @@ func (t *IssueTools) HandleEdit(ctx context.Context, _ *mcp.CallToolRequest, in 
 	}
 	issue, _, err := t.c.Gitea().EditIssue(in.Owner, in.Repo, in.Index, opt)
 	if err != nil {
-		return nil, nil, fmt.Errorf("edit issue: %w", err)
+		return nil, nil, fmt.Errorf("edit issue %s/%s#%d: %w", in.Owner, in.Repo, in.Index, err)
 	}
 	return jsonResult(issue)
 }
@@ -280,7 +280,7 @@ func (t *IssueTools) HandleCommentList(ctx context.Context, _ *mcp.CallToolReque
 		ListOptions: gitea.ListOptions{Page: page, PageSize: limit},
 	})
 	if err != nil {
-		return nil, nil, fmt.Errorf("list comments: %w", err)
+		return nil, nil, fmt.Errorf("list comments %s/%s#%d: %w", in.Owner, in.Repo, in.Index, err)
 	}
 	return jsonResult(comments)
 }
@@ -291,7 +291,7 @@ func (t *IssueTools) HandleCommentCreate(ctx context.Context, _ *mcp.CallToolReq
 		Body: in.Body,
 	})
 	if err != nil {
-		return nil, nil, fmt.Errorf("create comment: %w", err)
+		return nil, nil, fmt.Errorf("create comment %s/%s#%d: %w", in.Owner, in.Repo, in.Index, err)
 	}
 	return jsonResult(comment)
 }
@@ -302,7 +302,7 @@ func (t *IssueTools) HandleCommentEdit(ctx context.Context, _ *mcp.CallToolReque
 		Body: in.Body,
 	})
 	if err != nil {
-		return nil, nil, fmt.Errorf("edit comment: %w", err)
+		return nil, nil, fmt.Errorf("edit comment id=%d: %w", in.CommentID, err)
 	}
 	return jsonResult(comment)
 }
@@ -311,7 +311,7 @@ func (t *IssueTools) HandleCommentEdit(ctx context.Context, _ *mcp.CallToolReque
 func (t *IssueTools) HandleCommentDelete(ctx context.Context, _ *mcp.CallToolRequest, in IssueCommentDeleteInput) (*mcp.CallToolResult, any, error) {
 	_, err := t.c.Gitea().DeleteIssueComment(in.Owner, in.Repo, in.CommentID)
 	if err != nil {
-		return nil, nil, fmt.Errorf("delete comment: %w", err)
+		return nil, nil, fmt.Errorf("delete comment id=%d: %w", in.CommentID, err)
 	}
 	return textResult(fmt.Sprintf("comment %d deleted", in.CommentID)), nil, nil
 }
@@ -325,7 +325,7 @@ func (t *IssueTools) HandleDepAdd(ctx context.Context, _ *mcp.CallToolRequest, i
 	}
 	var result any
 	if err := t.c.RawPost(ctx, path, bytes.NewReader(payload), &result); err != nil {
-		return nil, nil, fmt.Errorf("add dependency: %w", err)
+		return nil, nil, fmt.Errorf("add dependency %s/%s#%d->%d: %w", in.Owner, in.Repo, in.Index, in.DepNumber, err)
 	}
 	return textResult(fmt.Sprintf("dependency added: issue %d depends on issue %d", in.Index, in.DepNumber)), nil, nil
 }
@@ -338,7 +338,7 @@ func (t *IssueTools) HandleDepRemove(ctx context.Context, _ *mcp.CallToolRequest
 		return nil, nil, fmt.Errorf("marshal dep payload: %w", err)
 	}
 	if err := t.c.RawDeleteBody(ctx, path, bytes.NewReader(payload)); err != nil {
-		return nil, nil, fmt.Errorf("remove dependency: %w", err)
+		return nil, nil, fmt.Errorf("remove dependency %s/%s#%d->%d: %w", in.Owner, in.Repo, in.Index, in.DepNumber, err)
 	}
 	return textResult(fmt.Sprintf("dependency removed: issue %d no longer depends on issue %d", in.Index, in.DepNumber)), nil, nil
 }
