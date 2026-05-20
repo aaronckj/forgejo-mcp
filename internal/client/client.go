@@ -77,7 +77,10 @@ func (c *Client) rawDo(ctx context.Context, method, path string, body io.Reader,
 	defer resp.Body.Close()
 
 	if resp.StatusCode >= 400 {
-		b, _ := io.ReadAll(resp.Body)
+		b, readErr := io.ReadAll(resp.Body)
+		if readErr != nil {
+			return fmt.Errorf("forgejo %s %s: %d (unreadable body: %v)", method, path, resp.StatusCode, readErr)
+		}
 		return fmt.Errorf("forgejo %s %s: %d %s", method, path, resp.StatusCode, string(b))
 	}
 	if dst != nil && resp.StatusCode != http.StatusNoContent {
