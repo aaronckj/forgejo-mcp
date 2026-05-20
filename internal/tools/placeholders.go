@@ -5,9 +5,6 @@ import (
 	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
 )
 
-type IssueTools struct{ c *client.Client }
-func NewIssueTools(c *client.Client) *IssueTools { return &IssueTools{c: c} }
-func (t *IssueTools) Register(s *mcp.Server) {}
 
 type PRTools struct{ c *client.Client }
 func NewPRTools(c *client.Client) *PRTools { return &PRTools{c: c} }

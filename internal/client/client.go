@@ -61,6 +61,12 @@ func (c *Client) RawDelete(ctx context.Context, path string) error {
 	return c.rawDo(ctx, http.MethodDelete, path, nil, nil)
 }
 
+// RawDeleteBody performs an authenticated DELETE with a JSON body.
+// Some Forgejo endpoints (e.g. issue dependencies) require a body on DELETE.
+func (c *Client) RawDeleteBody(ctx context.Context, path string, body io.Reader) error {
+	return c.rawDo(ctx, http.MethodDelete, path, body, nil)
+}
+
 func (c *Client) rawDo(ctx context.Context, method, path string, body io.Reader, dst any) error {
 	url := c.base + "/api/v1" + path
 	req, err := http.NewRequestWithContext(ctx, method, url, body)
