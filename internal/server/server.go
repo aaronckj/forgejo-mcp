@@ -1,24 +1,20 @@
 package server
 
 import (
-	"context"
-
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+
+	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
+	"github.com/aaronckjarrett/forgejo-mcp/internal/tools"
 )
 
-// Server holds the MCP server and Forgejo client reference.
-type Server struct {
-	mcp *mcp.Server
-}
+const (
+	name    = "forgejo-mcp"
+	version = "0.1.0"
+)
 
-// New creates a new Server stub.
-func New() *Server {
-	s := mcp.NewServer(&mcp.Implementation{Name: "forgejo-mcp", Version: "0.1.0"}, nil)
-	return &Server{mcp: s}
-}
-
-// Run starts the server — not yet implemented.
-func (s *Server) Run(ctx context.Context) error {
-	_ = ctx
-	return nil
+// New builds and returns an MCP server with all Forgejo tools registered.
+func New(c *client.Client) *mcp.Server {
+	s := mcp.NewServer(&mcp.Implementation{Name: name, Version: version}, nil)
+	tools.Register(s, c)
+	return s
 }
