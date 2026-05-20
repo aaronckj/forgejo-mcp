@@ -5,19 +5,6 @@ import (
 	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
 )
 
-
-type PRTools struct{ c *client.Client }
-func NewPRTools(c *client.Client) *PRTools { return &PRTools{c: c} }
-func (t *PRTools) Register(s *mcp.Server) {}
-
-type FileTools struct{ c *client.Client }
-func NewFileTools(c *client.Client) *FileTools { return &FileTools{c: c} }
-func (t *FileTools) Register(s *mcp.Server) {}
-
-type BranchTools struct{ c *client.Client }
-func NewBranchTools(c *client.Client) *BranchTools { return &BranchTools{c: c} }
-func (t *BranchTools) Register(s *mcp.Server) {}
-
 type RepoTools struct{ c *client.Client }
 func NewRepoTools(c *client.Client) *RepoTools { return &RepoTools{c: c} }
 func (t *RepoTools) Register(s *mcp.Server) {}
