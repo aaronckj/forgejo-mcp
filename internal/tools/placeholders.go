@@ -5,22 +5,6 @@ import (
 	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
 )
 
-type RepoTools struct{ c *client.Client }
-func NewRepoTools(c *client.Client) *RepoTools { return &RepoTools{c: c} }
-func (t *RepoTools) Register(s *mcp.Server) {}
-
-type LabelTools struct{ c *client.Client }
-func NewLabelTools(c *client.Client) *LabelTools { return &LabelTools{c: c} }
-func (t *LabelTools) Register(s *mcp.Server) {}
-
-type MilestoneTools struct{ c *client.Client }
-func NewMilestoneTools(c *client.Client) *MilestoneTools { return &MilestoneTools{c: c} }
-func (t *MilestoneTools) Register(s *mcp.Server) {}
-
-type ReleaseTools struct{ c *client.Client }
-func NewReleaseTools(c *client.Client) *ReleaseTools { return &ReleaseTools{c: c} }
-func (t *ReleaseTools) Register(s *mcp.Server) {}
-
 type ActionTools struct{ c *client.Client }
 func NewActionTools(c *client.Client) *ActionTools { return &ActionTools{c: c} }
 func (t *ActionTools) Register(s *mcp.Server) {}
@@ -29,6 +13,3 @@ type WikiTools struct{ c *client.Client }
 func NewWikiTools(c *client.Client) *WikiTools { return &WikiTools{c: c} }
 func (t *WikiTools) Register(s *mcp.Server) {}
 
-type UserTools struct{ c *client.Client }
-func NewUserTools(c *client.Client) *UserTools { return &UserTools{c: c} }
-func (t *UserTools) Register(s *mcp.Server) {}
