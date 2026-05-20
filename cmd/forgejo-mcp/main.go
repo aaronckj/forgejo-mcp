@@ -4,8 +4,14 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"os/signal"
+	"syscall"
 
 	"github.com/spf13/cobra"
+
+	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
+	"github.com/aaronckjarrett/forgejo-mcp/internal/server"
+	"github.com/aaronckjarrett/forgejo-mcp/internal/transport"
 )
 
 var (
@@ -42,13 +48,30 @@ func main() {
 	}
 }
 
-func runServe(cmd *cobra.Command, args []string) error {
+func runServe(_ *cobra.Command, _ []string) error {
 	if flagURL == "" {
 		return fmt.Errorf("--url or FORGEJO_URL required")
 	}
 	if flagToken == "" {
 		return fmt.Errorf("--token or FORGEJO_TOKEN required")
 	}
-	_ = context.Background()
-	return fmt.Errorf("not yet implemented")
+
+	c, err := client.New(flagURL, flagToken)
+	if err != nil {
+		return fmt.Errorf("create client: %w", err)
+	}
+
+	s := server.New(c)
+
+	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer cancel()
+
+	switch flagTransport {
+	case "stdio":
+		return transport.RunStdio(ctx, s)
+	case "http":
+		return transport.RunHTTP(ctx, s, flagAddress)
+	default:
+		return fmt.Errorf("unknown transport %q (use stdio or http)", flagTransport)
+	}
 }
