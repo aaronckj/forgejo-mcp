@@ -20,12 +20,20 @@ type Handler map[string]any
 // The Gitea SDK probes GET /api/v1/version on client creation — this is
 // handled automatically.
 func NewMockServer(t *testing.T, routes Handler) (*httptest.Server, *client.Client) {
+	return NewMockServerWithVersion(t, "1.20.0", routes)
+}
+
+// NewMockServerWithVersion is like NewMockServer but lets the caller control
+// the version string returned by GET /api/v1/version. Use this for features
+// that require a specific minimum server version (e.g. Actions runs need 1.26.0).
+func NewMockServerWithVersion(t *testing.T, version string, routes Handler) (*httptest.Server, *client.Client) {
 	t.Helper()
+	versionJSON := `{"version":"` + version + `"}`
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// SDK version probe
 		if r.URL.Path == "/api/v1/version" {
 			w.Header().Set("Content-Type", "application/json")
-			w.Write([]byte(`{"version":"1.20.0"}`))
+			w.Write([]byte(versionJSON))
 			return
 		}
 
