@@ -319,12 +319,16 @@ func (t *IssueTools) HandleCommentDelete(ctx context.Context, _ *mcp.CallToolReq
 // HandleDepAdd adds a dependency to an issue via raw HTTP (not in SDK).
 func (t *IssueTools) HandleDepAdd(ctx context.Context, _ *mcp.CallToolRequest, in IssueDepInput) (*mcp.CallToolResult, any, error) {
 	path := fmt.Sprintf("/repos/%s/%s/issues/%d/dependencies", in.Owner, in.Repo, in.Index)
-	payload, err := json.Marshal(map[string]int64{"created_issue_id": in.DepNumber})
+	body, err := json.Marshal(map[string]any{
+		"owner": in.Owner,
+		"repo":  in.Repo,
+		"index": in.DepNumber,
+	})
 	if err != nil {
 		return nil, nil, fmt.Errorf("marshal dep payload: %w", err)
 	}
 	var result any
-	if err := t.c.RawPost(ctx, path, bytes.NewReader(payload), &result); err != nil {
+	if err := t.c.RawPost(ctx, path, bytes.NewReader(body), &result); err != nil {
 		return nil, nil, fmt.Errorf("add dependency %s/%s#%d->%d: %w", in.Owner, in.Repo, in.Index, in.DepNumber, err)
 	}
 	return textResult(fmt.Sprintf("dependency added: issue %d depends on issue %d", in.Index, in.DepNumber)), nil, nil
@@ -333,11 +337,15 @@ func (t *IssueTools) HandleDepAdd(ctx context.Context, _ *mcp.CallToolRequest, i
 // HandleDepRemove removes a dependency from an issue via raw HTTP (not in SDK).
 func (t *IssueTools) HandleDepRemove(ctx context.Context, _ *mcp.CallToolRequest, in IssueDepInput) (*mcp.CallToolResult, any, error) {
 	path := fmt.Sprintf("/repos/%s/%s/issues/%d/dependencies", in.Owner, in.Repo, in.Index)
-	payload, err := json.Marshal(map[string]int64{"created_issue_id": in.DepNumber})
+	body, err := json.Marshal(map[string]any{
+		"owner": in.Owner,
+		"repo":  in.Repo,
+		"index": in.DepNumber,
+	})
 	if err != nil {
 		return nil, nil, fmt.Errorf("marshal dep payload: %w", err)
 	}
-	if err := t.c.RawDeleteBody(ctx, path, bytes.NewReader(payload)); err != nil {
+	if err := t.c.RawDeleteBody(ctx, path, bytes.NewReader(body)); err != nil {
 		return nil, nil, fmt.Errorf("remove dependency %s/%s#%d->%d: %w", in.Owner, in.Repo, in.Index, in.DepNumber, err)
 	}
 	return textResult(fmt.Sprintf("dependency removed: issue %d no longer depends on issue %d", in.Index, in.DepNumber)), nil, nil

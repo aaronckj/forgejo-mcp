@@ -34,8 +34,8 @@ func main() {
 		RunE:  runServe,
 	}
 
-	serve.Flags().StringVar(&flagURL, "url", os.Getenv("FORGEJO_URL"), "Forgejo base URL")
-	serve.Flags().StringVar(&flagToken, "token", os.Getenv("FORGEJO_TOKEN"), "Forgejo API token")
+	serve.Flags().StringVar(&flagURL, "url", "", "Forgejo base URL (or set FORGEJO_URL)")
+	serve.Flags().StringVar(&flagToken, "token", "", "Forgejo API token (or set FORGEJO_TOKEN)")
 	serve.Flags().StringVar(&flagTransport, "transport", "stdio", "Transport: stdio or http")
 	serve.Flags().StringVar(&flagAddress, "address", ":8080", "HTTP bind address")
 	serve.Flags().BoolVar(&flagDebug, "debug", false, "Enable debug logging")
@@ -49,6 +49,12 @@ func main() {
 }
 
 func runServe(_ *cobra.Command, _ []string) error {
+	if flagURL == "" {
+		flagURL = os.Getenv("FORGEJO_URL")
+	}
+	if flagToken == "" {
+		flagToken = os.Getenv("FORGEJO_TOKEN")
+	}
 	if flagURL == "" {
 		return fmt.Errorf("--url or FORGEJO_URL required")
 	}
