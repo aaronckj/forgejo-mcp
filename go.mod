@@ -1,4 +1,4 @@
-module github.com/aaronckjarrett/forgejo-mcp
+module github.com/aaronckj/forgejo-mcp
 
 go 1.26
 

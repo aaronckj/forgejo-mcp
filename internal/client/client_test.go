@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
+	"github.com/aaronckj/forgejo-mcp/internal/client"
 )
 
 func TestNewClient(t *testing.T) {

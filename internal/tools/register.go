@@ -3,7 +3,7 @@ package tools
 import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
+	"github.com/aaronckj/forgejo-mcp/internal/client"
 )
 
 // Register adds all tool domains to the MCP server.

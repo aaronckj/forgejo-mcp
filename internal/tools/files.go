@@ -8,7 +8,7 @@ import (
 	gitea "code.gitea.io/sdk/gitea"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
+	"github.com/aaronckj/forgejo-mcp/internal/client"
 )
 
 // FileTools provides MCP tools for Forgejo file/content operations.

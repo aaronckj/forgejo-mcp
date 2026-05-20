@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/aaronckjarrett/forgejo-mcp/internal/testutil"
-	"github.com/aaronckjarrett/forgejo-mcp/internal/tools"
+	"github.com/aaronckj/forgejo-mcp/internal/testutil"
+	"github.com/aaronckj/forgejo-mcp/internal/tools"
 )
 
 func TestFileGet(t *testing.T) {

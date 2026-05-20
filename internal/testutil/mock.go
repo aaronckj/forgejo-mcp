@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
+	"github.com/aaronckj/forgejo-mcp/internal/client"
 )
 
 // Handler maps "METHOD /api/v1/path" → response body (to be JSON-encoded).

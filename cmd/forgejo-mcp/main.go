@@ -9,9 +9,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/aaronckjarrett/forgejo-mcp/internal/client"
-	"github.com/aaronckjarrett/forgejo-mcp/internal/server"
-	"github.com/aaronckjarrett/forgejo-mcp/internal/transport"
+	"github.com/aaronckj/forgejo-mcp/internal/client"
+	"github.com/aaronckj/forgejo-mcp/internal/server"
+	"github.com/aaronckj/forgejo-mcp/internal/transport"
 )
 
 var (

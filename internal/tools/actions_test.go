@@ -7,8 +7,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/aaronckjarrett/forgejo-mcp/internal/testutil"
-	"github.com/aaronckjarrett/forgejo-mcp/internal/tools"
+	"github.com/aaronckj/forgejo-mcp/internal/testutil"
+	"github.com/aaronckj/forgejo-mcp/internal/tools"
 )
 
 // Actions SDK methods require Forgejo >= 1.26.0 (runs) or >= 1.25.0 (workflows).
