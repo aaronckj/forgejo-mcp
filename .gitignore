@@ -1,0 +1,10 @@
+# Built binary
+/forgejo-mcp
+
+# GoReleaser output
+/dist/
+
+# Go build/test artifacts
+*.test
+*.out
+coverage.txt
